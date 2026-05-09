@@ -1,0 +1,43 @@
+CREATE TABLE Estoque (
+    EstoqueID INT AUTO_INCREMENT PRIMARY KEY,
+    ProdutoID INT NOT NULL,
+    FornecedorID INT NOT NULL,
+    Quantidade INT NOT NULL,
+    DataEntrada DATE NOT NULL,
+
+    CONSTRAINT fk_produto
+        FOREIGN KEY (ProdutoID)
+        REFERENCES Produtos(ProdutoID),
+
+    CONSTRAINT fk_fornecedor
+        FOREIGN KEY (FornecedorID)
+        REFERENCES Fornecedores(FornecedorID)
+);
+
+SELECT 
+    p.NomeProduto,
+    f.NomeFornecedor,
+    e.Quantidade,
+    e.DataEntrada
+FROM Estoque e
+FULL OUTER JOIN Produtos p ON e.ProdutoID = p.ProdutoID
+FULL OUTER JOIN Fornecedores f ON e.FornecedorID = f.FornecedorID;
+
+SELECT 
+    ProdutoID,
+    SUM(Quantidade) AS TotalEmEstoque
+FROM Estoque
+GROUP BY ProdutoID;
+
+SELECT 
+    FornecedorID,
+    SUM(Quantidade) AS TotalFornecido
+FROM Estoque
+GROUP BY FornecedorID;
+
+
+ALTER TABLE Estoque
+ADD COLUMN Observacao VARCHAR(255);
+
+ALTER TABLE Estoque
+MODIFY Quantidade DECIMAL(10,2);

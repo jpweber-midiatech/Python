@@ -1,0 +1,11 @@
+CREATE TABLE Produtos (
+    ProdutoID INT PRIMARY KEY,
+    NomeProduto VARCHAR(100) NOT NULL,
+    Quantidade INT NOT NULL,
+    Preco DECIMAL(10,2) NOT NULL
+);
+
+INSERT INTO Produtos (ProdutoID, NomeProduto, Quantidade, Preco) VALUES
+(1, 'Notebook', 10, 3500.00),
+(2, 'Mouse Sem Fio', 50, 89.90),
+(3, 'Teclado Mecânico', 20, 299.99);

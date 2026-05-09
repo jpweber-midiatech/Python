@@ -1,0 +1,19 @@
+CREATE DATABASE LojaEstoque;
+USE LojaEstoque;
+
+CREATE TABLE Produtos (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Descricao VARCHAR(255),
+    Quantidade INT NOT NULL,
+    Preco DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE Vendas (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ProdutoID INT NOT NULL,
+    QuantidadeVendida INT NOT NULL,
+    DataVenda DATE NOT NULL,
+
+    FOREIGN KEY (ProdutoID) REFERENCES Produtos(ID)
+);
